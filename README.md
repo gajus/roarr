@@ -428,19 +428,13 @@ Note: Internally, Roarr keeps a record of the last 1,000 `Once` invocations. If 
 
 Provides log level name (trace, debug, ...) for a numeric log level (10, 20, ...).
 
-If numeric log level is between two ranges, then resolves to the one with greater severity (e.g. 5 => trace).
-
-If numeric log level is greater than the maximum supported, then falls back to the greatest severity (fatal).
+Values at a defined level map to that level. Values between levels map to the next higher severity (for example, `35` maps to `warn`). Values below `10` map to `trace`, and values above `60` map to `fatal`.
 
 ```ts
-import {
-  getLogLevelName,
-} from 'roarr';
-import type {
-  LogLevelName,
-} from 'roarr';
+import { getLogLevelName } from "roarr";
 
-getLogLevelName(numericLogLevel: number): LogLevelName;
+getLogLevelName(30); // "info"
+getLogLevelName(35); // "warn"
 ```
 
 ## Middlewares
