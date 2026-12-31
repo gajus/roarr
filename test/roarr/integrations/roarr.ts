@@ -511,6 +511,36 @@ test('convenience methods trace, debug, info, warn, error and fatal prepend a lo
   ]);
 });
 
+test('level methods forward all nine printf arguments without context', (t) => {
+  const log = createLoggerWithHistory();
+  const format = '%s %s %s %s %s %s %s %s %s';
+
+  log.info(format, 1, 2, 3, 4, 5, 6, 7, 8, 9);
+  log.warnOnce(format, 1, 2, 3, 4, 5, 6, 7, 8, 0);
+  log.warnOnce(format, 1, 2, 3, 4, 5, 6, 7, 8, 0);
+
+  t.deepEqual(log.messages, [
+    {
+      context: {
+        logLevel: 30,
+      },
+      message: '1 2 3 4 5 6 7 8 9',
+      sequence: '0',
+      time,
+      version,
+    },
+    {
+      context: {
+        logLevel: 40,
+      },
+      message: '1 2 3 4 5 6 7 8 0',
+      sequence: '1',
+      time,
+      version,
+    },
+  ]);
+});
+
 test('*Once methods log only once', (t) => {
   const log = createLoggerWithHistory();
 
