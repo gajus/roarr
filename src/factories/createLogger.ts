@@ -107,7 +107,7 @@ for (const logLevelName of Object.keys(logLevels) as Array<
     index_: unknown,
   ) {
     if (typeof a === 'string') {
-      this({ logLevel }, a, b, c, d, e, f, g, h, index);
+      this({ logLevel }, a, b, c, d, e, f, g, h, index, index_);
     } else {
       this({ ...(a as object), logLevel }, b, c, d, e, f, g, h, index, index_);
     }
@@ -140,7 +140,7 @@ for (const logLevelName of Object.keys(logLevels) as Array<
     }
 
     if (typeof a === 'string') {
-      this({ logLevel }, a, b, c, d, e, f, g, h, index);
+      this({ logLevel }, a, b, c, d, e, f, g, h, index, index_);
     } else {
       this({ ...(a as object), logLevel }, b, c, d, e, f, g, h, index, index_);
     }
@@ -294,6 +294,8 @@ const logMessage = function (
   h: any,
   index: any,
   index_: any,
+  // Level methods prepend their own context to message-first calls.
+  ninth?: unknown,
 ) {
   const { onMessage, parentMessageContext, transforms } = this;
 
@@ -357,7 +359,7 @@ const logMessage = function (
       }
     }
 
-    message = printf(fallbackMessage, c, d, e, f, g, h, index, index_);
+    message = printf(fallbackMessage, c, d, e, f, g, h, index, index_, ninth);
   }
 
   let packet = {
